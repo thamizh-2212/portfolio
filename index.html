@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THAMIZH — Portfolio</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <main class="portfolio-frame" aria-label="Personal Portfolio">
+    <!-- 1. Name Header Bar -->
+    <header class="name-bar">
+      <div class="name-bar__identity">
+        <h1 id="profile-name" class="name-bar__title">THAMIZH</h1>
+        <p id="profile-role" class="name-bar__subtitle">Full-Stack Developer &amp; UI Designer</p>
+      </div>
+      <div class="name-bar__actions">
+        <div id="social-links" class="social-links" aria-label="Social links"></div>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Toggle theme"
+        >
+          <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          <span class="theme-toggle__label">Theme</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Hero Split: Description + Photo -->
+    <section class="hero-grid" aria-label="Introduction">
+      <article class="box description-box">
+        <div class="box__header">
+          <span class="box__eyebrow">About</span>
+          <span id="availability-badge" class="status-badge">Available for opportunities</span>
+        </div>
+        <h2 id="profile-headline" class="description-box__headline">
+          Building fast, thoughtful web experiences.
+        </h2>
+        <p id="profile-bio" class="description-box__text"></p>
+        <ul id="profile-highlights" class="highlight-list" aria-label="Key highlights"></ul>
+        <div class="description-box__cta">
+          <a id="contact-cta" class="btn btn--primary" href="mailto:hello@example.com">Contact Me</a>
+          <button id="copy-email-btn" class="btn btn--ghost" type="button">Copy Email</button>
+        </div>
+      </article>
+
+      <aside class="box photo-box" aria-label="Profile Photo">
+        <div class="photo-frame" id="photo-frame">
+          <img
+            id="profile-photo"
+            class="photo-frame__img"
+            src="./profile-photo.jpg"
+            alt="THAMIZH portrait"
+          />
+          <div id="photo-placeholder" class="photo-frame__placeholder" role="img" aria-label="Profile portrait placeholder" hidden>
+            <svg viewBox="0 0 160 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="160" height="180" rx="14" fill="currentColor" fill-opacity="0.06" />
+              <circle cx="80" cy="64" r="28" stroke="currentColor" stroke-width="3" />
+              <path
+                d="M32 152C32 124.386 53.4903 102 80 102C106.51 102 128 124.386 128 152"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="photo-frame__caption">Add photo in portfolio.js</span>
+          </div>
+        </div>
+        <div class="photo-meta">
+          <span id="profile-location" class="photo-meta__item">Remote / Open to relocate</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. Segmented Navigation Tabs: Skills | Project | Education -->
+    <nav class="tab-bar" role="tablist" aria-label="Portfolio sections">
+      <button
+        class="tab-btn is-active"
+        type="button"
+        role="tab"
+        id="tab-skills"
+        data-tab="skills"
+        aria-selected="true"
+        aria-controls="content-panel"
+      >
+        Skills
+      </button>
+      <button
+        class="tab-btn"
+        type="button"
+        role="tab"
+        id="tab-project"
+        data-tab="project"
+        aria-selected="false"
+        aria-controls="content-panel"
+        tabindex="-1"
+      >
+        Project
+      </button>
+      <button
+        class="tab-btn"
+        type="button"
+        role="tab"
+        id="tab-education"
+        data-tab="education"
+        aria-selected="false"
+        aria-controls="content-panel"
+        tabindex="-1"
+      >
+        Education
+      </button>
+    </nav>
+
+    <!-- 4. Dynamic Content Panel -->
+    <section
+      id="content-panel"
+      class="box content-box"
+      role="tabpanel"
+      aria-labelledby="tab-skills"
+      tabindex="0"
+    ></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="index.js"></script>
+</body>
+</html>
